@@ -100,3 +100,14 @@ For each case, score the answer, whether the right evidence reached the top eigh
 ## Development roadmap
 
 Run the three investigations independently. Use their fixtures and findings for two small experiments, then compare the results and decide whether to ship either change. [Track work on this fork](https://github.com/amodig/remnic/issues).
+
+| Order | Work item | Prerequisites | What to bring back |
+| --- | --- | --- | --- |
+| 1A | [#16 Reproduce the QMD race](https://github.com/amodig/remnic/issues/16) | Ready | Two controlled timing cases, winning source and evidence actually served |
+| 1B | [#17 Verify source links and expiry](https://github.com/amodig/remnic/issues/17) | Ready | Store-by-store retention and deletion matrix, plus a replay check |
+| 1C | [#18 Build the paired benchmark](https://github.com/amodig/remnic/issues/18) | Ready | One offline command, synthetic histories, answer labels and a baseline |
+| 2A | [#19 Test selective waiting and merging](https://github.com/amodig/remnic/issues/19) | #16 and #18 | Smallest effective change to interactive recall, or evidence to keep it unchanged |
+| 2B | [#20 Test source verification](https://github.com/amodig/remnic/issues/20) | #17 and #18 | A bounded, opt-in tool sequence or adapter with scope and expiry tests |
+| 3 | [#21 Compare and decide](https://github.com/amodig/remnic/issues/21) | Results from #19 and #20 | Paired scores, resource costs, a decision for each change and rollback steps |
+
+**For the first three agents**, use separate working directories and temporary stores. Record the base commit and exact command, then return a small synthetic example, observed results and the decision they support. Keep real conversation text, source IDs, host details and credentials out of public artifacts. No task requires a live deployment or a change to production retention.
